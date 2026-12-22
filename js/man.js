@@ -66,10 +66,7 @@ btnCancel.addEventListener("click", function () {
   contactModal.classList.add("d-none");
 });
 
-// Close modal (Save button)
-btnSave.addEventListener("click", function () {
-  contactModal.classList.add("d-none");
-});
+
 
 
 // ==========================================
@@ -85,30 +82,28 @@ function check(){
 
 // Create a new contact object, save it to localStorage, and refresh the UI
 function addContact() {
-  if(isValid()){
-  var contactObject = {
-    name: contactNameInput.value,
-    phone: contactPhoneInput.value,
-    email: contactEmailInput.value,
-    address: contactAddressInput.value,
-    group: contactGroupInput.value,
-    notes: contactNotesInput.value,
-    image: imageInput.files[0] ? "./images/" + imageInput.files[0].name : "./images/image.png",
-    favorite: favoriteInput.checked,
-    emergency: emergencyInput.checked,
-  };
+  if (isValid()) {
+    var contactObject = {
+      name: contactNameInput.value,
+      phone: contactPhoneInput.value,
+      email: contactEmailInput.value,
+      address: contactAddressInput.value,
+      group: contactGroupInput.value,
+      notes: contactNotesInput.value,
+      image: imageInput.files[0] ? "./images/" + imageInput.files[0].name : "./images/image.png",
+      favorite: favoriteInput.checked,
+      emergency: emergencyInput.checked,
+    };
 
-  contactList.push(contactObject);
-  localStorage.setItem("contactData", JSON.stringify(contactList));
+    contactList.push(contactObject);
+    localStorage.setItem("contactData", JSON.stringify(contactList));
 
-  displayContacts();
-  clear();
-
-  // Debug logs for image file selection
-  console.log("Selected file:", imageInput.files[0]);
-  console.log("Saved path:", contactObject.image);
+    displayContacts();
+    clear();
+    contactModal.classList.add("d-none"); // Close only if valid
+  }
 }
-}
+
 
 // Render all contacts from contactList into the main grid and update counters/sidebar
 function displayContacts() {
@@ -310,7 +305,9 @@ function toUpdate(index) {
 }
 
 // Replace the selected contact object with updated form values
-function updateContact(){
+function updateContact() {
+  if (!isValid()) return; // Stop if invalid
+
   var contactObject = {
     name: contactNameInput.value,
     phone: contactPhoneInput.value,
@@ -318,20 +315,21 @@ function updateContact(){
     address: contactAddressInput.value,
     group: contactGroupInput.value,
     notes: contactNotesInput.value,
-    image: "images/image.png",
+    image: imageInput.files[0] ? "./images/" + imageInput.files[0].name : contactList[updatedIndex].image,
     favorite: favoriteInput.checked,
     emergency: emergencyInput.checked,
   };
-  contactList.splice(updatedIndex,1,contactObject)
 
-  // Close modal, re-render, clear form, and save to localStorage on Update click
-  btnUpdate.addEventListener("click", function () {
-    contactModal.classList.add("d-none");
-    displayContacts()
-    clear()
-    localStorage.setItem('contactData',JSON.stringify(contactList))
-  });
+  contactList.splice(updatedIndex, 1, contactObject);
+  localStorage.setItem("contactData", JSON.stringify(contactList));
+
+  displayContacts();
+  clear();
+  contactModal.classList.add("d-none");
+  btnUpdate.classList.add("d-none");
+  btnSave.classList.remove("d-none");
 }
+
 
 // Filter and render contacts matching the search input by name, phone, or email
 function searchContact(){
