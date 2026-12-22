@@ -433,64 +433,70 @@ function searchContact(){
   allContactsCard.innerHTML = box;
   check();
 }
-function isValid(){
-  // Regex Patterns
-var contactNameRegex = /^[a-zA-Z\s]{2,50}$/;
-var contactPhoneRegex = /^01[0125][0-9]{8}$/;
-var contactEmailRegex = /^[\w.-]+@[\w.-]+\.\w{2,}$/;
-var contactAddressRegex = /^[a-zA-Z0-9\s,.-]{3,100}$/;
-var contactNotesRegex = /^.{0,200}$/;
+function isValid() {
+  var contactNameRegex = /^[a-zA-Z\s]{2,50}$/;
+  var contactPhoneRegex = /^01[0125][0-9]{8}$/;
+  var contactEmailRegex = /^[\w.-]+@[\w.-]+\.\w{2,}$/;
+  var contactAddressRegex = /^[a-zA-Z0-9\s,.-]{3,100}$/;
+  var contactNotesRegex = /^.{0,200}$/;
 
-// Input Values
-var contactName = contactNameInput.value;
-var contactPhone = contactPhoneInput.value;
-var contactEmail = contactEmailInput.value;
-var contactAddress = contactAddressInput.value;
-var contactNotes = contactNotesInput.value;
+  var contactName = contactNameInput.value;
+  var contactPhone = contactPhoneInput.value;
+  var contactEmail = contactEmailInput.value;
+  var contactAddress = contactAddressInput.value;
+  var contactNotes = contactNotesInput.value;
 
-// 1. Validate Name (required)
-if (contactNameRegex.test(contactName)) {
-  contactNameInput.classList.add("is-valid");
-  contactNameInput.classList.remove("is-invalid");
-} else {
-  contactNameInput.classList.add("is-invalid");
-  contactNameInput.classList.remove("is-valid");
-}
+  var valid = true;
 
-// 2. Validate Phone (required)
-if (contactPhoneRegex.test(contactPhone)) {
-  contactPhoneInput.classList.add("is-valid");
-  contactPhoneInput.classList.remove("is-invalid");
-} else {
-  contactPhoneInput.classList.add("is-invalid");
-  contactPhoneInput.classList.remove("is-valid");
-}
+  // 1. Validate Name (required)
+  if (contactNameRegex.test(contactName)) {
+    contactNameInput.classList.add("is-valid");
+    contactNameInput.classList.remove("is-invalid");
+  } else {
+    contactNameInput.classList.add("is-invalid");
+    contactNameInput.classList.remove("is-valid");
+    valid = false;
+  }
 
-// 3. Validate Email (optional: allow empty)
-if (contactEmail === "" || contactEmailRegex.test(contactEmail)) {
-  contactEmailInput.classList.add("is-valid");
-  contactEmailInput.classList.remove("is-invalid");
-} else {
-  contactEmailInput.classList.add("is-invalid");
-  contactEmailInput.classList.remove("is-valid");
-}
+  // 2. Validate Phone (required)
+  if (contactPhoneRegex.test(contactPhone)) {
+    contactPhoneInput.classList.add("is-valid");
+    contactPhoneInput.classList.remove("is-invalid");
+  } else {
+    contactPhoneInput.classList.add("is-invalid");
+    contactPhoneInput.classList.remove("is-valid");
+    valid = false;
+  }
 
-// 4. Validate Address (optional: allow empty)
-if (contactAddress === "" || contactAddressRegex.test(contactAddress)) {
-  contactAddressInput.classList.add("is-valid");
-  contactAddressInput.classList.remove("is-invalid");
-} else {
-  contactAddressInput.classList.add("is-invalid");
-  contactAddressInput.classList.remove("is-valid");
-}
+  // 3. Validate Email (optional)
+  if (contactEmail === "" || contactEmailRegex.test(contactEmail)) {
+    contactEmailInput.classList.add("is-valid");
+    contactEmailInput.classList.remove("is-invalid");
+  } else {
+    contactEmailInput.classList.add("is-invalid");
+    contactEmailInput.classList.remove("is-valid");
+    valid = false;
+  }
 
-// 5. Validate Notes (optional: allow empty)
-if (contactNotes === "" || contactNotesRegex.test(contactNotes)) {
-  contactNotesInput.classList.add("is-valid");
-  contactNotesInput.classList.remove("is-invalid");
-} else {
-  contactNotesInput.classList.add("is-invalid");
-  contactNotesInput.classList.remove("is-valid");
-}
+  // 4. Validate Address (optional)
+  if (contactAddress === "" || contactAddressRegex.test(contactAddress)) {
+    contactAddressInput.classList.add("is-valid");
+    contactAddressInput.classList.remove("is-invalid");
+  } else {
+    contactAddressInput.classList.add("is-invalid");
+    contactAddressInput.classList.remove("is-valid");
+    valid = false;
+  }
 
+  // 5. Validate Notes (optional)
+  if (contactNotes === "" || contactNotesRegex.test(contactNotes)) {
+    contactNotesInput.classList.add("is-valid");
+    contactNotesInput.classList.remove("is-invalid");
+  } else {
+    contactNotesInput.classList.add("is-invalid");
+    contactNotesInput.classList.remove("is-valid");
+    valid = false;
+  }
+
+  return valid;
 }
